@@ -43,13 +43,13 @@ Fetch the base and review the entire outgoing diff and commit range, including e
 
 Run impact-based repository checks and review the final diff. Documentation-only changes need relevant link, consistency, encoding, and diff checks. Follow repository test-first requirements for fixes introduced during shipping. Update required plan/closeout records to reflect actual validation and commit state.
 
-Stage only explicit authorized paths or hunks. Proceed when applicable checks pass and the staged diff contains exactly the intended change. Unavailable required checks remain blockers.
+If authorized changes remain uncommitted, stage only their explicit paths or hunks and verify the staged diff contains exactly those changes. If all intended changes are already committed, skip staging and committing. In either case, proceed only after applicable checks pass. Unavailable required checks remain blockers.
 
 ## 4. Commit and publish
 
-Use Conventional Commit subjects describing the actual diff. Keep each body paragraph on one line; omit AI signatures unless requested. Preserve existing commits unless rewriting is authorized.
+Commit any remaining authorized changes on the selected branch before pushing. Use Conventional Commit subjects describing the actual diff. Keep each body paragraph on one line; omit AI signatures unless requested. Preserve existing commits unless rewriting is authorized.
 
-For direct delivery, recheck protection, commit on `base`, and push `base` normally without force. Verify the intended commits are reachable from the remote `base`. If the remote advanced, fetch and reconcile without a merge commit or unauthorized rewrite, then repeat affected checks. If protection rejects the push, inspect current rules and switch to a typed task branch and the PR route. Other rejections require diagnosing their actual cause. After a successful direct push, monitor any triggered CI for the pushed SHA; report failures and repair within scope using the same validation and two-attempt limit as below. Skip PR creation and squash merge, then perform the final synchronization/report step.
+For direct delivery, recheck protection immediately before pushing `base` normally without force. Verify the intended commits are reachable from the remote `base`. If the remote advanced, fetch and reconcile without a merge commit or unauthorized rewrite, then repeat affected checks. If protection rejects the push, inspect current rules and switch to a typed task branch and the PR route. Other rejections require diagnosing their actual cause. After a successful direct push, monitor any triggered CI for the pushed SHA; report failures and repair within scope using the same validation and two-attempt limit as below. Skip PR creation and squash merge, then perform the final synchronization/report step.
 
 For the PR route, push the task branch with an upstream. On rejection, inspect the cause; avoid blind retries or force-pushes.
 

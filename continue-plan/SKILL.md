@@ -5,19 +5,29 @@ description: Resume one implementation slice from an existing repository plan, o
 
 # Continue a Plan
 
-Read [the shared workflow](references/workflow.md). Resolve links inside this skill, such as `references/`, against this skill's directory. Resolve relative links inside a project document, such as a plan's specification link, against that document's directory. Resolve every other project path, including user-supplied plan paths, against the repository root.
+Use this workflow for a specification delivered in reviewable slices. User instructions take precedence; applicable project instructions define required reading, confirmation gates, verification, translation and delivery requirements. This workflow supplies the common execution steps. Read linked project rules before editing; resolve consequential conflicts instead of silently choosing a different contract.
 
-## Create a plan
+Resolve links inside this skill, such as `references/`, against this skill's directory. Resolve relative links inside a project document, such as a plan's specification link, against that document's directory. Resolve every other project path, including user-supplied plan paths, against the repository root.
 
-Only when the user explicitly asks to plan a specification, follow the workflow's "Planning (Only When Requested)" section and stop there. Do not start implementation unless the user also asked for it.
+## Choose the workflow
 
-## Locate the plan
+- Only when explicitly asked to plan a specification, read [Planning](references/planning.md). Stop after planning unless implementation was also requested.
+- To locate a plan, resume a slice or finish closeout, read [Execution](references/execution.md) before selecting work. Continue only one slice or its outstanding closeout. This does not authorize a new plan, subsequent slices, commits or publication beyond existing user authorization.
+- Prefer sequential slices. Before considering parallel sessions, also read [Parallel work](references/parallel-work.md). Reassess the applicable references if the task changes.
 
-Otherwise locate the plan in the current repository:
+## Plan and State
 
-1. Use an explicit plan path first. Report a missing path rather than silently choosing another plan.
-2. Otherwise discover plans in the documentation locations named by project instructions, falling back to `Docs/` or `docs/`. Match `*-plan.md` case-insensitively, including files directly in those directories and subdirectories, and deduplicate paths that resolve to the same file. Filter by any supplied filename fragment. Translations such as `*-plan.zh-CN.md` are not candidates; read and maintain them when the plan or project instructions require it. Exclude discovered plans whose header declares `Status: done`; if every match is excluded, report the completed plans that matched instead of reporting no plan. An explicit plan path is never excluded.
-3. Read candidate slice status and any outstanding handoff. Accept existing layouts and missing optional fields; require enough information to identify scope, dependencies and acceptance criteria. Report unusable plans separately from completed ones.
-4. Inspect relevant working-tree changes and slice history before declaring a plan complete. Legacy `done` entries may still have outstanding closeout. If several plans are actionable, show their next slice or closeout and ask which to use. If none is actionable, distinguish complete, unusable and absent plans, then stop.
+The specification owns behavior; the plan owns slice scope, dependencies, status and decisions. Git and the working tree provide evidence, not proof that acceptance criteria pass. Each session focuses on one slice; an unfinished slice may span sessions.
 
-Follow the workflow for the selected plan. Continue only one slice or its outstanding closeout; this request does not authorize a new plan, subsequent slices, commits or publication beyond existing user authorization.
+Use `pending`, `in progress` and `done`. Start work as `in progress`. Set `done` only after acceptance criteria, required checks and review pass and the agreed delivery is ready to be completed. If the project requires a commit per slice, keep verified work `in progress` while awaiting commit authorization; set `done` in the plan as part of the authorized commit with the implementation. If committing fails, restore `in progress` and record the outstanding closeout. A commitless delivery is complete only when project or user instructions allow it. Never infer publication permission from a completed status.
+
+The plan header also carries a plan-level `Status:` line. Set it to `done` only in the change that completes the last slice and leaves no outstanding closeout; set it back to `in progress` when a slice is added or completed work is reopened. Discovery skips plans marked `done`, so never mark a plan `done` early. A plan without this line is judged by its slice statuses; add the line when the plan is next edited.
+
+Maintain these records where needed; accept equivalent existing fields without bulk migration:
+
+- Decisions: decisions and reasons; approved behavior or contract changes also belong in the owning specification.
+- Verification: actual commands, results, review outcomes and unverified scope with reasons. Separate historical evidence from checks run now. Re-run affected checks after subsequent changes.
+- Resume: remaining work, blockers and the next concrete action or command. Clear when closeout is complete.
+- Carry-over: constraints or work for later slices, distinct from this slice's remaining work.
+
+Recheck relevant Preflight Findings and Carry-over against actual code. Write plans in English and keep a Simplified Chinese translation beside each new plan, named `<plan>.zh-CN.md`. The English plan is authoritative; whenever a plan with a translation changes, including status, decisions, verification and resume records, update the translation in the same change with equivalent content. Keep status values, slice tags, identifiers, paths, commands and Given/When/Then keywords in English in the translation. Maintain other translations where project or document instructions require them.

@@ -1,6 +1,6 @@
 # continue-plan
 
-Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. `SKILL.md` is the entry point and [references/workflow.md](references/workflow.md) is the authoritative workflow. This README is for people; agents do not need it.
+Shared agent skill for delivering a specification in reviewable slices: it resumes one slice from a repository plan, or creates a sliced plan when explicitly asked. [SKILL.md](SKILL.md) defines the shared state rules and directs agents to [planning](references/planning.md), [execution](references/execution.md) and [parallel work](references/parallel-work.md) as needed. This README is for people; agents do not need it.
 
 ## Use
 

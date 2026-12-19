@@ -7,23 +7,15 @@ description: Apply C# naming, formatting, implementation and test conventions an
 
 This skill does not authorize commits, publication, deployment, or repository-wide cleanup.
 
-## Step 1: Load guidance
+## Load guidance
 
-Your first action is to read these files together, before answering, for every task including reviews, build configuration and small changes:
+Before any task or answer, including reviews, build configuration and small changes, read the following in parallel where possible:
 
-1. `../development-standards/SKILL.md`
-2. Every file in the table below whose condition matches the task.
+- Always read `../development-standards/SKILL.md` and every reference matching its task table. Prefetch obvious matches alongside it from `../development-standards/references/`: `contracts.md` (renames, generated code, APIs, schemas, serialization, persisted data, messaging or other external contracts), `testing.md` (behavior changes, fixes, refactoring, tests or reviews thereof), `code-review.md` (reviews). Its table governs all matches.
+- For writing, modifying or reviewing C# (including tests, tools and C# build scripts), read `references/csharp-style.md`.
+- For any C# edit, code generation or review, also read `references/csharp-formatting.md`, unless a review excludes formatting.
 
-Read each applicable file only once per task unless its contents change or are no longer available in context. Batch independent reads whenever possible.
-
-| Condition | Files |
-|---|---|
-| Review | `../development-standards/references/code-review.md` |
-| Behavior change, bug fix, refactoring, tests, or review of these | `../development-standards/references/testing.md` |
-| Rename, generated code, API, schema, serialization, persisted data or other external contract | `../development-standards/references/contracts.md` |
-| Writing, modifying or reviewing any C# source, including tests, tools and C# build scripts | `references/csharp-style.md` |
-
-Also read any other guide listed by `development-standards` that matches the task. Reassess when the scope changes.
+Reassess when scope changes. Read each file once per task unless changed or lost from context.
 
 Before editing, check the applicable `.editorconfig`, project files and imported build settings for target frameworks, C# language version and nullable context.
 

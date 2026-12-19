@@ -2,6 +2,7 @@
 
 ## Test-first development
 
+- For new behavior and bug fixes, write and run a minimal observable-behavior test before implementing the change. Confirm that it fails for the expected behavioral reason. A compilation error, incorrect setup or unrelated failure does not establish the intended regression.
 - Implement the smallest change that satisfies the test. Confirm that the test passes, then simplify the implementation as needed while keeping relevant tests green.
 - For behavior-preserving refactoring, use existing tests to protect the current behavior. For hard-to-test code, add characterization tests before introducing minimal dependency seams.
 - For changes without meaningful automated behavioral tests, such as documentation, formatting or purely visual adjustments, use the appropriate direct verification instead of creating artificial tests.

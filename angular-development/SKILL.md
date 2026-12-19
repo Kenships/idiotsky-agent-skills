@@ -5,15 +5,31 @@ description: Apply shared engineering standards and official Angular guidance wh
 
 # Angular development
 
-## Required skills
+## Step 1: Load guidance
 
-Before writing, modifying or reviewing Angular code, templates, styles, translations, tests or build configuration, evaluate each of the following sets of references independently.
+If the skill list shows another location for `angular-developer`, use that location for its files.
 
-1. Read [development-standards](../development-standards/SKILL.md) and all applicable shared engineering references.
-2. Read the official `angular-developer` skill and its applicable references for Angular conventions, framework APIs and recommended practices.
-3. Read the applicable supplementary references under Task-specific guidance below.
+Your first action is to read these files together, before answering, for every task including reviews, translations and small changes:
 
-Apply all matching guidance. Reading the skill entries alone is insufficient when references apply. For reviews, read the shared [Code review](../development-standards/references/code-review.md) guide and any applicable [Testing](../development-standards/references/testing.md) and [Contracts](../development-standards/references/contracts.md) guides.
+1. `../development-standards/SKILL.md`
+2. `../angular-developer/SKILL.md`
+3. Every file in the table below whose condition matches the task.
+
+Read each applicable file only once per task unless its contents change or are no longer available in context. Batch independent reads whenever possible.
+
+| Condition | Files |
+|---|---|
+| Review | `../development-standards/references/code-review.md` |
+| Behavior change, bug fix, refactoring, tests, or review of these | `../development-standards/references/testing.md`, `references/testing.md`, `../angular-developer/references/testing-fundamentals.md` |
+| Rename, generated code, API, schema, serialization, persisted data or other external contract | `../development-standards/references/contracts.md` |
+| Observables, subscriptions, concurrency, cancellation, asynchronous state | `references/rxjs.md` |
+| Login, authentication, session management | `references/http.md`, `references/browser-verification.md`, `../angular-developer/references/http-client.md` |
+| HTTP, interceptors, retries, submission, request-related UI state | `references/http.md`, `../angular-developer/references/http-client.md` |
+| Translation, locale, direction, or user-facing text in a localized application | `references/internationalization.md`, `references/browser-verification.md` |
+| Styles, rendering, layout | `references/browser-verification.md`, `../angular-developer/references/component-styling.md` |
+| Other user-facing text, interaction, navigation, storage or other browser-managed behavior | `references/browser-verification.md` |
+
+The table is not exhaustive. Also read every other guide listed by `development-standards` or `angular-developer` that matches the task, such as `router-testing.md` for route tests. Reassess when the scope changes. Verify affected browser behavior in an actual browser.
 
 ## Repository configuration
 
@@ -31,13 +47,3 @@ Apply all matching guidance. Reading the skill entries alone is insufficient whe
 - Preserve numeric precision across API and storage boundaries. Check whether identifiers, large integers and decimal values can be represented accurately before converting them to JavaScript numbers.
 - Distinguish date-only values, local date-times, UTC instants and timestamps. Preserve the intended time zone and timestamp unit during parsing, comparison, serialization and display.
 - Treat browser storage, route parameters, query parameters, URL fragments and cross-context messages as runtime input. Handle missing, malformed and incompatible values according to the application's contract.
-
-## Task-specific guidance
-
-Before implementation or review, read all applicable references below. Combine them as needed and reassess when scope changes.
-
-- [RxJS](references/rxjs.md) for observables, subscriptions, concurrency, cancellation or asynchronous state.
-- [HTTP](references/http.md) for APIs, interceptors, authentication, retries, submission or request-related UI state.
-- [Internationalization](references/internationalization.md) for user-facing text, locale, translation or direction in localized applications.
-- [Frontend testing](references/testing.md) for behavior changes, bug fixes, refactoring or tests.
-- [Browser verification](references/browser-verification.md) for rendering, layout, user-facing text, interaction, navigation, authentication, session management, storage or other browser-managed behavior. Verify affected behavior in an actual browser.

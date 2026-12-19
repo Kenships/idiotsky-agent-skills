@@ -7,15 +7,25 @@ description: Apply C# naming, formatting, implementation and test conventions an
 
 This skill does not authorize commits, publication, deployment, or repository-wide cleanup.
 
-## Required skills
+## Step 1: Load guidance
 
-Before writing, modifying or reviewing .NET code or build configuration, read and apply [development-standards](../development-standards/SKILL.md) and all its applicable references. Reading the entry alone is insufficient when references apply.
+Your first action is to read these files together, before answering, for every task including reviews, build configuration and small changes:
 
-For reviews, read the shared [Code review](../development-standards/references/code-review.md) guide and check whether [Testing](../development-standards/references/testing.md) and [Contracts](../development-standards/references/contracts.md) also apply. Read each matching guide before reviewing.
+1. `../development-standards/SKILL.md`
+2. Every file in the table below whose condition matches the task.
+
+Read each applicable file only once per task unless its contents change or are no longer available in context. Batch independent reads whenever possible.
+
+| Condition | Files |
+|---|---|
+| Review | `../development-standards/references/code-review.md` |
+| Behavior change, bug fix, refactoring, tests, or review of these | `../development-standards/references/testing.md` |
+| Rename, generated code, API, schema, serialization, persisted data or other external contract | `../development-standards/references/contracts.md` |
+| Writing, modifying or reviewing any C# source, including tests, tools and C# build scripts | `references/csharp-style.md` |
+
+Also read any other guide listed by `development-standards` that matches the task. Reassess when the scope changes.
 
 Before editing, check the applicable `.editorconfig`, project files and imported build settings for target frameworks, C# language version and nullable context.
-
-Before writing, modifying or reviewing any C# source, including tests, tools and C# build scripts, read [C# style](references/csharp-style.md). Reassess if the scope expands to C#.
 
 ## Implementation and tests
 
